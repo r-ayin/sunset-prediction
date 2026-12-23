@@ -287,7 +287,7 @@ sunset-predict --lat 37.7749 --lng -122.4194 --lang en --json</pre>
       </details>
       <details>
         <summary>How does the 5-factor scoring model weight each variable?</summary>
-        <p style="color:var(--muted);">Cloud canvas 30%, upwind horizon clarity 25%, AOD &amp; visibility 20%, relative humidity 15%, and dryness / precipitation probability 10% (exact sum = 100%). Heavy rain (&gt;65%) or double-blocked overcast applies a physical cap.</p>
+        <p style="color:var(--muted);">Cloud canvas 30%, upwind horizon clarity 25%, AOD &amp; visibility 20%, relative humidity 15%, and dryness / precipitation probability 10% (exact sum = 100%). Physical caps limit scores under heavy rain (&gt;65%, cap 0.28), double-blocked overcast (0.25), or cloudless clear skies (0.42).</p>
       </details>
       <details>
         <summary>Does it support sunrise forecasts and Feishu / Discord bots?</summary>
@@ -526,6 +526,7 @@ sunset-predict --lat 37.7749 --lng -122.4194 --lang en --json</pre>
         let score = 0.30 * sCloud + 0.25 * sHorizon + 0.20 * sAero + 0.15 * sHum + 0.10 * sDry;
         if (rain > 65) score = Math.min(score, 0.28);
         else if ((low || 0) > 75 && sHorizon < 0.25) score = Math.min(score, 0.25);
+        else if (cloudLabel === "Clear Sky") score = Math.min(score, 0.42);
         score = Math.round(clamp01(score) * 100);
 
         const off = local.utc_offset_seconds || 0;

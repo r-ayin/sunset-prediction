@@ -47,7 +47,7 @@ Transparent, zero-dependency Python engine using free [Open-Meteo](https://open-
   - `horizon_clarity` (25%): upwind 60 km (55%) & 150 km (45%) sun-path cloud clearance along exact solar azimuth
   - `aerosol_visibility` (20%): real `aerosol_optical_depth` (Open-Meteo Air Quality API) + visibility fallback
   - `humidity` (15%): relative humidity (35–65% optimal)
-  - `dryness` (10%): event-window precipitation probability (storm cap at 0.28 when `> 65%`)
+  - `dryness` (10%): event-window precipitation probability (physical caps: rain `> 65%` → `0.28`, double-blocked overcast → `0.25`, cloudless clear sky → `0.42`)
 - **Astronomy**: NOAA-based solar azimuth, latitude-aware golden hour (`+6°` to `-0.833°`) and blue hour (`-4°` to `-6°`), safe polar fallback, global `timezone=auto`.
 - **Both Events**: `--type sunset` and `--type sunrise` across all 24 hours.
 - **Locations**: 65 curated bilingual cities (40 China + 25 global) + Open-Meteo Geocoding fallback + explicit `--lat`/`--lng`.

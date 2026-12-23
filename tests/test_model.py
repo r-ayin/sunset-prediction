@@ -105,6 +105,16 @@ def test_storm_and_overcast_capped_low():
     assert res["factors"]["cap_reason"] == "heavy_rain_risk"
 
 
+def test_clear_sky_capped_below_fire_clouds():
+    local = _make_meteo(low=0, mid=0, high=0, total=0, vis=35000, humidity=50, rain=0)
+    ray = _make_meteo(low=0, mid=0, high=0, total=0)
+    aod = _make_aod(aod=0.12)
+    res = compute_sunset_quality(local, target_date="2026-12-23", ray_60km_data=ray, ray_150km_data=ray, aod_data=aod)
+    assert res["factors"]["cloud_type"] == "clear"
+    assert res["factors"]["cap_reason"] == "clear_sky_limited_canvas"
+    assert res["quality"] <= 0.42
+
+
 def test_sunrise_picks_morning_hours_not_evening():
     # Make morning (05-07) ideal high clouds, while evening (16-19) is terrible overcast rain
     overrides = {}

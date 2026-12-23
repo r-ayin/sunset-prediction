@@ -120,7 +120,7 @@ You can also set `FEISHU_WEBHOOK_URL` or `DISCORD_WEBHOOK_URL` in your environme
 
 ## How the 5-Factor Model Works
 
-Every factor produces a normalized sub-score in `[0.0, 1.0]`. The final quality score is their exact weighted sum (`Σ weights = 1.00`), followed by two physical storm/overcast caps:
+Every factor produces a normalized sub-score in `[0.0, 1.0]`. The final quality score is their exact weighted sum (`Σ weights = 1.00`), followed by three physical ceilings (heavy rain `> 65%` → `0.28`, double-blocked overcast → `0.25`, cloudless clear sky → `0.42`):
 
 ```text
 Observer (0 km) ──── 60 km upwind ──── 150 km upwind ────→ Sun Azimuth

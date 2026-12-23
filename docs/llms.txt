@@ -18,7 +18,7 @@ Every factor yields a normalized sub-score in `[0.0, 1.0]`, combined with exact 
 - `horizon_clarity` (25%): Upwind cloud clearance along the exact solar azimuth at 60 km (55%) and 150 km (45%), fetched in a single batched Open-Meteo Forecast API request.
 - `aerosol_visibility` (20%): Real `aerosol_optical_depth` from Open-Meteo Air Quality API (60%) + surface `visibility` (40%), falling back cleanly to visibility when AOD is absent.
 - `humidity` (15%): Local hourly `relative_humidity_2m` (35–65% optimal, >85% penalized).
-- `dryness` (10%): Event-window `precipitation_probability` (hard cap at 0.28 when rain probability > 65%; hard cap at 0.25 on double-blocked overcast).
+- `dryness` (10%): Event-window `precipitation_probability` (physical caps: rain > 65% → 0.28, double-blocked overcast → 0.25, cloudless clear sky → 0.42).
 
 ## Verified External References
 - NOAA / NWS — Stephen F. Corfidi, *The Colors of Sunset and Twilight*: https://www.spc.noaa.gov/publications/corfidi/sunset/

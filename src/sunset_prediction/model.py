@@ -382,7 +382,8 @@ def compute_sunset_quality(
 
     weighted = sum(MODEL_WEIGHTS[k] * factor_scores[k] for k in MODEL_WEIGHTS)
 
-    # Physical hard caps prevent unrealistic high scores in storms or double-blocked overcast
+    # Physical hard caps prevent unrealistic high scores in storms, double-blocked overcast,
+    # or cloudless skies lacking a scattering canvas.
     cap_reason: Optional[str] = None
     if rain_prob > 65.0:
         weighted = min(weighted, 0.28)
@@ -390,6 +391,9 @@ def compute_sunset_quality(
     elif (low_cloud is not None and low_cloud > 75.0) and s_horizon < 0.25:
         weighted = min(weighted, 0.25)
         cap_reason = "double_blocked_overcast"
+    elif cloud_type == "clear":
+        weighted = min(weighted, 0.42)
+        cap_reason = "clear_sky_limited_canvas"
 
     score = round(_clamp01(weighted), 2)
 
