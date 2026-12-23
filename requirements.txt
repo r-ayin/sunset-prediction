@@ -1,3 +1,9 @@
-# 晚霞预测 v2.0 — 零依赖
-# 核心脚本仅使用 Python 3 标准库（urllib, json, datetime）
-# 无需 pip install 任何包
+# sunset-prediction v3.0.0 — Zero runtime dependencies
+# Core package and scripts/predict-sunset.py use only the Python 3.9+ standard library.
+#
+# Optional installation as a CLI & Python library:
+#   pip install -e .
+#   sunset-predict --location Hangzhou --lang en
+#
+# Optional dev/test dependency:
+#   pip install pytest

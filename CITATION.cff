@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "sunset-prediction"
+version: 3.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/r-ayin/sunset-prediction"
+url: "https://r-ayin.github.io/sunset-prediction/"
+abstract: "A zero-dependency open-source Python engine for predicting sunset and sunrise afterglow quality worldwide using Open-Meteo, featuring upwind 60 km / 150 km sun-path ray sampling, real Aerosol Optical Depth (AOD), solar-elevation golden and blue hour calculation, Discord and Feishu webhooks, and an AI Agent Skill."
+authors:
+  - alias: "r-ayin"
+keywords:
+  - sunset prediction
+  - sunrise forecast
+  - open-meteo
+  - golden hour
+  - aerosol optical depth
+  - photography tools
+  - atmospheric optics

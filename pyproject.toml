@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunset-prediction"
+version = "3.0.0"
+description = "Free open-source sunset & sunrise quality prediction engine in Python using Open-Meteo (zero runtime dependencies, no API key required). Sun-path ray sampling, real AOD, golden/blue hour astronomy, Discord & Feishu webhooks, and AI Agent Skill."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "r-ayin"}
+]
+keywords = [
+    "sunset",
+    "sunrise",
+    "sunset-prediction",
+    "sunset-forecast",
+    "golden-hour",
+    "blue-hour",
+    "afterglow",
+    "open-meteo",
+    "sunsethue",
+    "photography",
+    "landscape-photography",
+    "weather",
+    "aerosol-optical-depth",
+    "atmospheric-optics",
+    "feishu",
+    "discord",
+    "agent-skill",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Multimedia :: Graphics :: Capture",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sunset-predict = "sunset_prediction.cli:main"
+
+[project.urls]
+Homepage = "https://r-ayin.github.io/sunset-prediction/"
+Repository = "https://github.com/r-ayin/sunset-prediction"
+Issues = "https://github.com/r-ayin/sunset-prediction/issues"
+Changelog = "https://github.com/r-ayin/sunset-prediction/releases"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

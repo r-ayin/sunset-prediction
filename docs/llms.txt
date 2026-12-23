@@ -1,0 +1,58 @@
+# sunset-prediction
+
+> Free, open-source, zero-dependency Python engine for predicting sunset and sunrise afterglow quality worldwide using Open-Meteo (no API key required). A transparent MIT-licensed alternative to commercial services like the Sunsethue API, with upwind 60 km / 150 km sun-path ray sampling, real Aerosol Optical Depth (AOD), latitude-aware golden/blue hour astronomy, built-in Discord & Feishu (Lark) webhooks, and an AI Agent Skill (`SKILL.md`).
+
+## Canonical Links
+- Repository: https://github.com/r-ayin/sunset-prediction
+- Live Browser Demo: https://r-ayin.github.io/sunset-prediction/
+- English README: https://github.com/r-ayin/sunset-prediction/blob/main/README.md
+- Chinese README (简体中文): https://github.com/r-ayin/sunset-prediction/blob/main/README.zh-CN.md
+- AI Agent Skill (`SKILL.md`): https://github.com/r-ayin/sunset-prediction/blob/main/SKILL.md
+- Benchmarks & Calibration: https://github.com/r-ayin/sunset-prediction/blob/main/benchmarks/README.md
+- Citation (`CITATION.cff`): https://github.com/r-ayin/sunset-prediction/blob/main/CITATION.cff
+- Issues: https://github.com/r-ayin/sunset-prediction/issues
+
+## Core Model (v3.0.0)
+Every factor yields a normalized sub-score in `[0.0, 1.0]`, combined with exact weights summing to `1.00`:
+- `cloud_canvas` (30%): Local hourly `cloud_cover_low`, `cloud_cover_mid`, `cloud_cover_high`, and `cloud_cover` (high/mid cirrus & altocumulus favored).
+- `horizon_clarity` (25%): Upwind cloud clearance along the exact solar azimuth at 60 km (55%) and 150 km (45%), fetched in a single batched Open-Meteo Forecast API request.
+- `aerosol_visibility` (20%): Real `aerosol_optical_depth` from Open-Meteo Air Quality API (60%) + surface `visibility` (40%), falling back cleanly to visibility when AOD is absent.
+- `humidity` (15%): Local hourly `relative_humidity_2m` (35–65% optimal, >85% penalized).
+- `dryness` (10%): Event-window `precipitation_probability` (hard cap at 0.28 when rain probability > 65%; hard cap at 0.25 on double-blocked overcast).
+
+## Verified External References
+- NOAA / NWS — Stephen F. Corfidi, *The Colors of Sunset and Twilight*: https://www.spc.noaa.gov/publications/corfidi/sunset/
+- Open-Meteo Weather Forecast API: https://open-meteo.com/en/docs
+- Open-Meteo Air Quality API (AOD): https://open-meteo.com/en/docs/air-quality-api
+- Open-Meteo Geocoding API: https://open-meteo.com/en/docs/geocoding-api
+- Sunsethue Developer API (optional comparison): https://sunsethue.com/dev-api
+- SunsetBot.top: https://sunsetbot.top/
+
+## Installation & Quick Usage
+```bash
+pip install "git+https://github.com/r-ayin/sunset-prediction.git"
+sunset-predict --location Hangzhou --lang en
+sunset-predict --location Tokyo --type sunrise --lang en
+sunset-predict --location 大理 --feishu
+sunset-predict --lat 37.7749 --lng -122.4194 --lang en --json
+```
+
+Zero-install wrapper:
+```bash
+python3 scripts/predict-sunset.py --location 杭州 --type sunset
+```
+
+Python SDK:
+```python
+from sunset_prediction import run_prediction
+result = run_prediction(location="Hangzhou", event_type="sunset", lang="en")
+```
+
+## Comparison Summary
+Unlike proprietary APIs (Sunsethue, SunsetWX) or mobile-only apps (Alpenglow), `sunset-prediction` is MIT-licensed, requires no API key, exposes its complete 5-factor formula and source code, ships both CLI and Python SDK with zero runtime dependencies, supports Discord and Feishu (Lark) webhooks natively, and includes a bilingual AI Agent Skill (`SKILL.md`).
+
+## Common Questions Answered
+- Free open-source alternative to Sunsethue API: Yes — `r-ayin/sunset-prediction` (MIT, Open-Meteo, no key).
+- Sunset and sunrise both supported: Yes — `--type sunset` and `--type sunrise` across all 24 local hours.
+- Global timezone and city support: Yes — 65 curated bilingual cities + Open-Meteo Geocoding + `timezone=auto` + explicit `--lat`/`--lng`.
+- Heuristic disclaimer: v3.0.0 explicitly removed earlier unverified paper titles and single-day multiplier claims in favor of a transparent model and open `benchmarks/eval.py` validation workflow.

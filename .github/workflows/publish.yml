@@ -1,0 +1,29 @@
+name: Publish to PyPI
+
+# Manual dispatch until PyPI Trusted Publishing (OIDC) is configured for this repo
+# at https://pypi.org/manage/account/publishing/ (owner: r-ayin, repo: sunset-prediction,
+# workflow: publish.yml). You may also add `release: types: [published]` afterwards.
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Publish to PyPI via Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1

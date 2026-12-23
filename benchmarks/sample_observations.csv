@@ -1,0 +1,4 @@
+date,location,event_type,predicted_score,sunsethue_score,observed_score,notes
+2026-01-01,ExampleCityA,sunset,0.60,0.55,0.65,EXAMPLE_TEMPLATE_NOT_A_REAL_BENCHMARK
+2026-01-02,ExampleCityA,sunset,0.30,0.35,0.25,EXAMPLE_TEMPLATE_NOT_A_REAL_BENCHMARK
+2026-01-03,ExampleCityB,sunrise,0.70,0.75,0.72,EXAMPLE_TEMPLATE_NOT_A_REAL_BENCHMARK
